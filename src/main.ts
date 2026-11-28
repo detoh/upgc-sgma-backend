@@ -7,8 +7,11 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
   const allowedOrigins = [
+    'http://localhost:3000',
     'http://localhost:3001',
     'http://192.168.1.154:3001',
+    'https://sgma-mutuelle.com',
+    'https://www.sgma-mutuelle.com',
     process.env.FRONTEND_URL,
   ].filter(Boolean);
 
