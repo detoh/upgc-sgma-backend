@@ -9,7 +9,7 @@ async function bootstrap() {
   const allowedOrigins = [
     'http://localhost:3000',
     'http://localhost:3001',
-    'http://192.168.1.154:3001',
+    'http://192.168.1.167:3001',
     'https://sgma-mutuelle.com',
     'https://www.sgma-mutuelle.com',
     process.env.FRONTEND_URL,

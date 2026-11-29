@@ -8,7 +8,7 @@ import { RoleUtilisateur } from '@prisma/client';
 import { SubscriptionGuard } from '../billing/guards/subscription.guard';
 import { RapportsExportService } from './rapports-export.service';
 import { Res } from '@nestjs/common';
-
+import { Response } from 'express';
 
 @Controller('rapports')
 @UseGuards(JwtAuthGuard, RolesGuard, SubscriptionGuard)
@@ -55,7 +55,30 @@ export class RapportsController {
     const anneeNum = Number(annee) || new Date().getFullYear();
     return this.rapportsService.getEtatPaiements(user.role === 'SUPER_ADMIN' ? null : this.getOrganisationId(user), anneeNum);
   }
+  @Get('etats-paiements/excel')
+  @UseGuards(JwtAuthGuard)
+  async exportEtatPaiementsExcel(
+    @CurrentUser() user: any,
+    @Query('annee') annee: string,
+    @Res() res: Response,
+  ) {
+    const anneeNum = parseInt(annee) || new Date().getFullYear();
+    
+    const buffer = await this.rapportsService.getEtatPaiementsExcel(
+      user.organisationId,
+      anneeNum,
+    );
 
+    res.setHeader(
+      'Content-Type',
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    );
+    res.setHeader(
+      'Content-Disposition',
+      `attachment; filename=etat-paiements-${anneeNum}.xlsx`,
+    );
+    res.send(buffer);
+  }
   // 🆕 ROUTES D'EXPORT
   @Get('financier/:annee/pdf')
   async exportFinancierPdf(@Req() req: any, @Res() res: any, @Param('annee', ParseIntPipe) annee: number) {

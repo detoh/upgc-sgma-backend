@@ -12,7 +12,7 @@ import {
   UseInterceptors,
   UploadedFile,
   BadRequestException,
-  Request,
+  Request,Res,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { MembresService } from './membres.service';
@@ -26,11 +26,14 @@ import { RoleUtilisateur } from '@prisma/client';
 import { BigIntInterceptor } from '../common/interceptors/bigint.interceptor';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import { SubscriptionGuard } from '../billing/guards/subscription.guard';
+
+
 @Controller('membres')
 @UseGuards(JwtAuthGuard, SubscriptionGuard)
 @UseInterceptors(BigIntInterceptor)
 export class MembresController {
-  constructor(private readonly membresService: MembresService) {}
+  constructor(
+    private readonly membresService: MembresService) {}
 
   // Helper pour extraire organisationId
   private getOrganisationId(user: any): bigint {
@@ -178,4 +181,5 @@ export class MembresController {
   remove(@CurrentUser() user: any, @Param('id', ParseIntPipe) id: number) {
     return this.membresService.remove(this.getOrganisationId(user), BigInt(id));
   }
+
 }
