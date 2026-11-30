@@ -1,4 +1,5 @@
 FROM node:20-bookworm-slim
+ENV CACHE_BUST=2026-11-30-v1
 
 WORKDIR /app
 
