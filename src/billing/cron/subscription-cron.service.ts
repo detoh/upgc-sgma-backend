@@ -14,7 +14,7 @@ export class SubscriptionCronService {
     private configService: ConfigService, 
   ) {}
 
-  // =================
+  
   // =========================
   // CRON PRINCIPAL : Tous les jours à minuit
   // Vérifie les expirations et suspend les organisations
