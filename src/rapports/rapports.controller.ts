@@ -50,11 +50,7 @@ export class RapportsController {
     return this.rapportsService.getRapportGeneralAG(user.role === 'SUPER_ADMIN' ? null : this.getOrganisationId(user), anneeNum);
   }
 
-  @Get('etats-paiements')
-  async getEtatPaiements(@CurrentUser() user: any, @Query('annee') annee: number) {
-    const anneeNum = Number(annee) || new Date().getFullYear();
-    return this.rapportsService.getEtatPaiements(user.role === 'SUPER_ADMIN' ? null : this.getOrganisationId(user), anneeNum);
-  }
+
   @Get('etats-paiements/excel')
   @UseGuards(JwtAuthGuard)
   async exportEtatPaiementsExcel(
@@ -78,6 +74,12 @@ export class RapportsController {
       `attachment; filename=etat-paiements-${anneeNum}.xlsx`,
     );
     res.send(buffer);
+  }
+  
+  @Get('etats-paiements')
+  async getEtatPaiements(@CurrentUser() user: any, @Query('annee') annee: number) {
+    const anneeNum = Number(annee) || new Date().getFullYear();
+    return this.rapportsService.getEtatPaiements(user.role === 'SUPER_ADMIN' ? null : this.getOrganisationId(user), anneeNum);
   }
   // 🆕 ROUTES D'EXPORT
   @Get('financier/:annee/pdf')
