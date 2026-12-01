@@ -55,8 +55,9 @@ export class EmailService {
       this.logger.log(`📧 Email envoyé à ${params.to} (ID: ${data.id})`);
       return { success: true, id: data.id };
     } catch (error) {
-      this.logger.error(`❌ Erreur envoi email: ${error.message}`);
-      return { success: false, message: error.message };
+       const msg = error instanceof Error ? error.message : String(error);
+       this.logger.error(`❌ Erreur envoi email: ${msg}`);
+      return { success: false, message: msg };
     }
   }
 
